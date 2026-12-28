@@ -400,7 +400,7 @@
         Sound.pickup();
         burst(p.x, p.y, '#7ce38b', 16, 220);
         floaters.push({ x: p.x, y: p.y, text: '+' + (10 + Math.floor(elapsed / 10)), life: 0.9 });
-        if (orders % 5 === 0) toast('شغل عالي! 🔥');
+        if (orders % 5 === 0) toast('شغل عالي!');
       }
     }
     parcels = parcels.filter((p) => !p.taken);
