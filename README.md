@@ -26,3 +26,16 @@ python3 -m http.server 8080
 - كيبورد: ← → أو A/D. مسافة/Enter للبدء.
 
 اتعملت في فترة Ultimate AI Game Hackathon (Starfield Labs) — ديسمبر 2026.
+
+## الصوت (ElevenLabs)
+اللعبة بتنادي على `voice.js` في 5 لحظات: بداية الشيفت، استلام طلب، خبطة، مرور قريب، ونهاية الشيفت.
+لو ملفات `voice/*.mp3` موجودة بتتشاف من ElevenLabs؛ ولو مش موجودة بيرجع لصوت المتصفح العربي (Web Speech) + نغمات WebAudio.
+
+توليد الملفات:
+```bash
+ELEVENLABS_API_KEY=... node scripts/generate-voice.mjs <voice_id>
+```
+الاسكريبت بيولّد 5 ملفات MP3 بنفس الجُمل اللي في `voice.js`.
+
+## بني بإيه
+HTML + Canvas 2D + WebAudio + ElevenLabs (صوت). من غير أي مكتبة خارجية، وكل الرسومات مولّدة بالكود.

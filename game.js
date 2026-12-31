@@ -281,12 +281,14 @@
     ui.start.classList.add('hidden');
     ui.over.classList.add('hidden');
     Sound.start();
+    if (window.Voice) window.Voice.say('start');
     lastT = performance.now();
   }
 
   function gameOver() {
     state = 'over';
     Sound.over();
+    if (window.Voice) window.Voice.say('over');
     const finalScore = Math.round(score);
     if (finalScore > best) {
       best = finalScore;
@@ -374,6 +376,7 @@
           shake = 1;
           flash(0.55);
           Sound.crash();
+          if (window.Voice) window.Voice.say('crash');
           burst(px, py, '#ffb703', 26, 320);
           player.x = clamp(player.x - Math.sign(c.x - px || 1) * 46, minX, maxX);
           if (lives <= 0) { paintHud(); gameOver(); return; }
@@ -385,6 +388,7 @@
           c.near = true;
           score += 2;
           Sound.near();
+          if (window.Voice) window.Voice.say('near');
           toast('قريب!');
         }
       }
@@ -398,6 +402,7 @@
         orders += 1;
         score += 10 + Math.floor(elapsed / 10);
         Sound.pickup();
+        if (window.Voice) window.Voice.say('pickup');
         burst(p.x, p.y, '#7ce38b', 16, 220);
         floaters.push({ x: p.x, y: p.y, text: '+' + (10 + Math.floor(elapsed / 10)), life: 0.9 });
         if (orders % 5 === 0) toast('شغل عالي!');
@@ -728,6 +733,7 @@
   // ---------------------------------------------------------------- boot
   window.addEventListener('resize', () => { resize(); draw(); });
   resize();
+  if (window.Voice) window.Voice.init();
   reset();
   state = 'start';
   showRecord();
