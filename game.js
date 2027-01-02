@@ -11,6 +11,7 @@
     orders: document.getElementById('uiOrders'),
     score: document.getElementById('uiScore'),
     time: document.getElementById('uiTime'),
+    best: document.getElementById('uiBest'),
     hearts: document.getElementById('hearts'),
     mute: document.getElementById('mute'),
     start: document.getElementById('startScreen'),
@@ -144,6 +145,7 @@
     ui.score.textContent = String(Math.round(score));
     const m = Math.floor(elapsed / 60), s = Math.floor(elapsed % 60);
     ui.time.textContent = m + ':' + String(s).padStart(2, '0');
+    if (ui.best) ui.best.textContent = String(Math.max(best, Math.round(score)));
     [...ui.hearts.children].forEach((el, i) => el.classList.toggle('off', i >= lives));
   }
 
@@ -306,7 +308,7 @@
 
   // ---------------------------------------------------------------- update
   function update(dt) {
-    if (state !== 'play') return;
+    if (state !== 'play' || paused) return;
 
     elapsed += dt;
     speed = 250 + Math.min(360, elapsed * 7.5);
@@ -739,10 +741,19 @@
   showRecord();
   requestAnimationFrame((t) => { lastT = t; frame(t); });
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state === 'play') {
-      state = 'over';
-      gameOver();
+  let paused = false;
+  function setPaused(on) {
+    if (state !== 'play') return;
+    paused = on;
+    if (on) {
+      ui.toast.textContent = 'وقفة';
+      ui.toast.classList.remove('show');
+      void ui.toast.offsetWidth;
+      ui.toast.classList.add('show');
     }
-  });
+  }
+  document.addEventListener('visibilitychange', () => setPaused(document.hidden));
+  window.addEventListener('blur', () => setPaused(true));
+  window.addEventListener('focus', () => setPaused(false));
+  canvas.addEventListener('pointerdown', () => { if (paused) setPaused(false); });
 })();
