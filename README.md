@@ -27,22 +27,27 @@ python3 -m http.server 8080
 
 اتعملت في فترة Ultimate AI Game Hackathon (Starfield Labs) — ديسمبر 2026.
 
-## الصوت (ElevenLabs)
+## الصوت
 اللعبة بتنادي على `voice.js` في 5 لحظات: بداية الشيفت، استلام طلب، خبطة، مرور قريب، ونهاية الشيفت.
-لو ملفات `voice/*.mp3` موجودة بتتشاف من ElevenLabs؛ ولو مش موجودة بيرجع لصوت المتصفح العربي (Web Speech) + نغمات WebAudio.
+الملفات في `voice/*.mp3` (صوت راجل مصري). لو الملفات مش موجودة، بيرجع لصوت المتصفح العربي (Web Speech) + نغمات WebAudio.
 
-توليد الملفات:
+الملفات اللي في الريبو مرندرة بـ neural TTS من Edge (الصوت `ar-EG-ShakirNeural`):
+```bash
+pip install edge-tts
+python3 scripts/render-voice-edge.py
+```
+
+ونفس الجُمل ممكن تتولّد بـ ElevenLabs (multilingual v2) بنفس الأسماء:
 ```bash
 ELEVENLABS_API_KEY=... node scripts/generate-voice.mjs <voice_id>
 ```
-الاسكريبت بيولّد 5 ملفات MP3 بنفس الجُمل اللي في `voice.js`.
 
 ## بني بإيه
-HTML + Canvas 2D + WebAudio + ElevenLabs (صوت). من غير أي مكتبة خارجية، وكل الرسومات مولّدة بالكود.
+HTML + Canvas 2D + WebAudio + neural TTS (صوت). من غير أي مكتبة خارجية، وكل الرسومات مولّدة بالكود.
 
 ## أدوات الذكاء الاصطناعي المستخدمة (المطلوب في المسابقة)
 - **مساعد برمجة بالذكاء الاصطناعي (Instinct)** — كتب أغلب الكود: حلقة الرسم، الفيزيا، توليد الرسومات بالكود، وطبقة الصوت، مع مراجعة واختبار يدوي لكل جزء.
-- **ElevenLabs (multilingual v2)** — الأصوات المصرية الخمسة (بداية الشيفت، استلام طلب، خبطة، مرور قريب، نهاية الشيفت) عبر `scripts/generate-voice.mjs`.
+- **ElevenLabs (multilingual v2)** — مربوط بطبقة الصوت: `scripts/generate-voice.mjs` بيولّد الخمس جُمل المصرية (بداية الشيفت، استلام طلب، خبطة، مرور قريب، نهاية الشيفت) بنفس أسماء ملفات `voice/`. الملفات اللي في الريبو مرندرة حاليًا بـ neural TTS من Edge (`scripts/render-voice-edge.py`، صوت `ar-EG-ShakirNeural`) لأن حساب ElevenLabs المجاني وقع تحت حظر مؤقت وقت التسجيل؛ إعادة التوليد بسكربت ElevenLabs بتحل محل الملفات على طول.
 - **بدون أي أصول خارجية**: مفيش صور ولا خطوط ولا سبرايت شيت — كل حاجة مرسومة بالكود على canvas.
 
 ## إزاي تشغل اللعبة
