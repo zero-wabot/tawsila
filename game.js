@@ -295,7 +295,7 @@
     if (finalScore > best) {
       best = finalScore;
       try { localStorage.setItem('tawsila.best', String(best)); } catch {}
-      ui.ovRecord.textContent = 'رقم قياسي جديد! 🎉';
+      ui.ovRecord.textContent = 'رقم قياسي جديد!';
     } else {
       ui.ovRecord.textContent = best > 0 ? `أفضل نتيجة: ${best}` : '';
     }
