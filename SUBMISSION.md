@@ -17,10 +17,10 @@ Tawsila is a mobile-first arcade game about the most Cairo job there is: a deliv
 
 ## AI tools and what each one did
 - **AI coding agent (Instinct)** — wrote the game loop, collision, procedural art, HUD and the voice layer; every part was then tested in a headless Chrome run (no page errors, score and timer verified).
-- **ElevenLabs (multilingual v2)** — the five Egyptian-Arabic lines, generated with `scripts/generate-voice.mjs` and shipped as `voice/*.mp3`. If the files are missing the game falls back to the browser's Arabic speech synthesis, so the demo never breaks.
+- **ElevenLabs (multilingual v2)** — wired as the voice backend: `scripts/generate-voice.mjs` renders the five Egyptian-Arabic lines into `voice/*.mp3` with any voice id. The clips currently shipped in the repo were rendered with a neural TTS voice (`ar-EG-ShakirNeural`, male Egyptian) via `scripts/render-voice-edge.py`, because the ElevenLabs free tier was temporarily blocked while recording; re-running the ElevenLabs script replaces them under the same file names. If the files are missing the game falls back to the browser's Arabic speech synthesis, so the demo never breaks.
 
 ## The ElevenLabs answer (for the prize question)
-The driver's voice is the character of the game: the shift starts with him talking, he reacts when a parcel lands, swears softly when he crashes, and signs off when the shift ends. ElevenLabs is used for all five lines; the generation script and the exact lines are in the repo, so the voice can be regenerated with any voice id.
+The driver's voice is the character of the game: the shift starts with him talking, he reacts when a parcel lands, grumbles when he crashes, and signs off when the shift ends. The five lines live in `voice.js`, and `scripts/generate-voice.mjs` renders them with ElevenLabs multilingual v2 (API key + voice id), writing straight into `voice/*.mp3` so the game picks them up with no code change. The clips shipped in the repo today were rendered with a neural TTS voice because the ElevenLabs free tier was temporarily blocked at recording time; the ElevenLabs render replaces them by re-running the script.
 
 ## How to run
 Open `index.html`, or `python3 -m http.server 8080` and visit localhost:8080. Controls: drag on mobile, arrow keys or A/D on desktop.
