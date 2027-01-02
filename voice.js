@@ -1,6 +1,9 @@
-/* توصيلة — طبقة الصوت البشري (ElevenLabs)
-   الملفات في voice/*.mp3. لو مش موجودة، بيرجع للـ beeps بتاعة game.js.
-   لتوليد الملفات: node scripts/generate-voice.mjs (محتاج ELEVENLABS_API_KEY). */
+/* توصيلة — طبقة الصوت البشري
+   الملفات في voice/*.mp3 (صوت راجل مصري). لو مش موجودة، بيرجع لصوت المتصفح العربي
+   (Web Speech) وبعده للـ beeps بتاعة game.js.
+   لتوليد الملفات:
+     - neural TTS من Edge: python3 scripts/render-voice-edge.py
+     - ElevenLabs: ELEVENLABS_API_KEY=... node scripts/generate-voice.mjs [voice_id] */
 
 const LINES = {
   start:  { file: 'voice/start.mp3',  text: 'يلا بينا، الشيفت بدأ. وصّل الطلبات وخلي بالك من الزحمة.' },
@@ -53,7 +56,7 @@ const Voice = {
         return true;
       } catch {}
     }
-    // ElevenLabs clips not present yet: keep the game voiced anyway.
+    // ملفات الصوت مش موجودة: خلّي اللعبة مسموعة برضه.
     speakFallback(line.text);
     return false;
   },
